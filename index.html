@@ -1,0 +1,1849 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🌍 作業 8-2：可愛地球物理重力異常互動報告 ✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #fffaf4;
+      --bg-dot: #ffe5ec;
+      --card: #ffffff;
+      --ink: #3a2e39;
+      --muted: #766775;
+      --pink: #ff6b9d;
+      --pink-soft: #ffe4ee;
+      --mint: #38c9a8;
+      --mint-soft: #dcfaf1;
+      --sky: #5aa9ff;
+      --sky-soft: #e3f1ff;
+      --butter: #ffcb47;
+      --butter-soft: #fff4d1;
+      --lavender: #9c7bff;
+      --lavender-soft: #efe9ff;
+      --peach: #ff9472;
+      --border: #f2dfe6;
+      --shadow: 0 10px 28px rgba(120, 74, 96, 0.09);
+      --shadow-sm: 0 4px 14px rgba(120, 74, 96, 0.08);
+      --radius: 24px;
+      --radius-sm: 14px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: "Noto Sans TC", "Fredoka", system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(var(--bg-dot) 1.6px, transparent 1.6px),
+        radial-gradient(#e7f4ff 1.6px, transparent 1.6px);
+      background-size: 32px 32px;
+      background-position: 0 0, 16px 16px;
+      line-height: 1.7;
+    }
+
+    code, pre, .mono {
+      font-family: "JetBrains Mono", Consolas, monospace;
+    }
+
+    /* Progress Bar */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 5px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--pink), var(--butter), var(--mint), var(--sky));
+      z-index: 1000;
+      border-radius: 0 4px 4px 0;
+      transition: width 0.1s linear;
+    }
+
+    /* Sticky Navbar */
+    .navbar {
+      position: sticky;
+      top: 10px;
+      z-index: 900;
+      max-width: 1120px;
+      margin: 12px auto 0;
+      padding: 10px 18px;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      border: 2px solid var(--border);
+      border-radius: 999px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 900;
+      font-size: 1.05rem;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .brand-badge {
+      background: linear-gradient(135deg, var(--pink), var(--peach));
+      color: #fff;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-family: "Fredoka", sans-serif;
+      letter-spacing: 0.4px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 6px 13px;
+      border-radius: 999px;
+      transition: all 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      background: var(--pink-soft);
+      color: var(--pink);
+      transform: translateY(-1px);
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 18px 80px;
+    }
+
+    /* Hero */
+    .hero {
+      margin-top: 18px;
+      background: linear-gradient(135deg, #fff4f8 0%, #fffdf7 48%, #ebf8ff 100%);
+      border: 3px solid #ffe0ec;
+      border-radius: 32px;
+      padding: 36px 32px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1.3fr 0.9fr;
+      gap: 24px;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      border: 1.5px solid transparent;
+    }
+
+    .pill-pink { background: var(--pink-soft); color: #c83268; border-color: #ffc2d7; }
+    .pill-mint { background: var(--mint-soft); color: #167c65; border-color: #a9efe0; }
+    .pill-sky  { background: var(--sky-soft);  color: #1f6bc2; border-color: #b7dcff; }
+    .pill-butter { background: var(--butter-soft); color: #9a6900; border-color: #ffe399; }
+    .pill-lav  { background: var(--lavender-soft); color: #5b3cc4; border-color: #d6c8ff; }
+
+    .hero h1 {
+      margin: 0 0 12px;
+      font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+      line-height: 1.25;
+      font-weight: 900;
+    }
+
+    .hero h1 span.accent {
+      background: linear-gradient(120deg, var(--pink), var(--lavender));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      margin: 0 0 20px;
+      color: var(--muted);
+      font-size: 1.02rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.94rem;
+      text-decoration: none;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+    }
+
+    .btn:active { transform: scale(0.97); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--pink), var(--peach));
+      color: #fff;
+      box-shadow: 0 8px 18px rgba(255, 107, 157, 0.32);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(255, 107, 157, 0.42); }
+
+    .btn-soft {
+      background: #fff;
+      color: var(--ink);
+      border: 2px solid var(--border);
+    }
+    .btn-soft:hover { background: var(--sky-soft); border-color: var(--sky); transform: translateY(-2px); }
+
+    /* Cute Mascot SVG Box */
+    .mascot-stage {
+      background: #ffffff;
+      border: 2.5px dashed #ffd1e1;
+      border-radius: 26px;
+      padding: 18px;
+      text-align: center;
+      position: relative;
+    }
+
+    .float-anim {
+      animation: floaty 3.6s ease-in-out infinite;
+    }
+
+    @keyframes floaty {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .mascot-bubble {
+      margin-top: 8px;
+      background: var(--butter-soft);
+      border: 2px solid #ffe08a;
+      border-radius: 16px;
+      padding: 8px 14px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #7c5400;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    .mascot-bubble:hover { transform: scale(1.02); }
+
+    /* Section & Cards */
+    section {
+      margin-top: 34px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0;
+      font-size: 1.5rem;
+      font-weight: 900;
+    }
+
+    .icon-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 15px;
+      display: grid;
+      place-items: center;
+      font-size: 1.35rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .stat-card {
+      background: #fff;
+      border: 2px solid var(--border);
+      border-radius: 20px;
+      padding: 16px;
+      text-align: center;
+      transition: transform 0.2s ease;
+    }
+    .stat-card:hover { transform: translateY(-3px); }
+    .stat-card .emoji { font-size: 1.6rem; }
+    .stat-card .label { font-size: 0.82rem; color: var(--muted); font-weight: 700; margin-top: 4px; }
+    .stat-card .val { font-size: 1.25rem; font-weight: 900; color: var(--ink); margin-top: 4px; font-family: "Fredoka", "Noto Sans TC", sans-serif; }
+    .stat-card .sub { font-size: 0.76rem; color: var(--muted); margin-top: 2px; }
+
+    /* Scenario Switcher */
+    .toggle-group {
+      display: inline-flex;
+      background: #fff;
+      border: 2px solid var(--border);
+      border-radius: 999px;
+      padding: 4px;
+      gap: 4px;
+    }
+
+    .toggle-btn {
+      border: none;
+      background: transparent;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .toggle-btn.active {
+      background: linear-gradient(135deg, var(--pink), var(--peach));
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(255, 107, 157, 0.28);
+    }
+
+    .toggle-btn.sea-active {
+      background: linear-gradient(135deg, var(--sky), var(--mint));
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(90, 169, 255, 0.3);
+    }
+
+    .scene-box {
+      border-radius: 22px;
+      border: 2px solid #dceeff;
+      background: linear-gradient(180deg, #eff8ff 0%, #ffffff 100%);
+      padding: 18px;
+      overflow: hidden;
+    }
+
+    /* Formula styling */
+    .math-box {
+      background: #fff9fb;
+      border: 2px dashed #ffc9dc;
+      border-radius: 16px;
+      padding: 12px 16px;
+      font-family: "JetBrains Mono", "Noto Sans TC", monospace;
+      font-size: 0.95rem;
+      margin: 10px 0;
+      overflow-x: auto;
+    }
+
+    /* Simulator */
+    .sim-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .control-row {
+      background: #fffafc;
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 14px;
+    }
+
+    .control-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .control-inputs {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    input[type="range"] {
+      flex: 1;
+      accent-color: var(--pink);
+      cursor: pointer;
+    }
+
+    input[type="number"] {
+      width: 118px;
+      padding: 6px 10px;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      font-family: "JetBrains Mono", monospace;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--ink);
+      background: #fff;
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .chip-btn {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .chip-btn:hover { background: var(--pink-soft); border-color: var(--pink); }
+
+    .result-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0 8px;
+    }
+
+    .result-table th {
+      text-align: left;
+      font-size: 0.84rem;
+      color: var(--muted);
+      padding: 4px 10px;
+    }
+
+    .result-table td {
+      background: #fff9fc;
+      padding: 10px 12px;
+      font-weight: 700;
+      border-top: 1.5px solid var(--border);
+      border-bottom: 1.5px solid var(--border);
+    }
+
+    .result-table td:first-child {
+      border-left: 1.5px solid var(--border);
+      border-radius: 12px 0 0 12px;
+    }
+    .result-table td:last-child {
+      border-right: 1.5px solid var(--border);
+      border-radius: 0 12px 12px 0;
+    }
+
+    .num {
+      font-family: "JetBrains Mono", monospace;
+      text-align: right;
+    }
+
+    .highlight-diff {
+      background: linear-gradient(135deg, #fff5d6, #ffe8f1);
+      border: 2px solid #ffd280;
+      border-radius: 18px;
+      padding: 14px 16px;
+      margin-top: 14px;
+      font-size: 0.92rem;
+    }
+
+    /* Step Accordion Cards */
+    .step-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .step-pill {
+      padding: 8px 14px;
+      border-radius: 14px;
+      border: 2px solid var(--border);
+      background: #fff;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      font-family: inherit;
+      color: var(--muted);
+      transition: all 0.18s ease;
+    }
+
+    .step-pill.active {
+      background: var(--lavender-soft);
+      border-color: var(--lavender);
+      color: #4b2eb8;
+      transform: translateY(-2px);
+    }
+
+    .step-panel {
+      background: #fcfaff;
+      border: 2px solid #e4dcff;
+      border-radius: 20px;
+      padding: 20px;
+    }
+
+    /* Quiz */
+    .quiz-card {
+      background: linear-gradient(135deg, #f8fffc, #fff9fc);
+      border: 2px solid #cbeee3;
+      border-radius: 24px;
+      padding: 22px;
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .quiz-opt {
+      text-align: left;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 2px solid var(--border);
+      background: #fff;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      color: var(--ink);
+    }
+
+    .quiz-opt:hover:not(:disabled) {
+      border-color: var(--sky);
+      background: var(--sky-soft);
+    }
+
+    .quiz-opt.correct {
+      background: var(--mint-soft);
+      border-color: var(--mint);
+      color: #116853;
+    }
+
+    .quiz-opt.wrong {
+      background: #ffe3e8;
+      border-color: #ff6b8b;
+      color: #9e1f3b;
+    }
+
+    /* Code Explorer & Mock Terminal */
+    .code-shell {
+      background: #282433;
+      color: #f8f5ff;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 3px solid #443c57;
+      box-shadow: var(--shadow);
+    }
+
+    .code-topbar {
+      background: #352f44;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      border-bottom: 1px solid #4c4461;
+    }
+
+    .dots {
+      display: flex;
+      gap: 7px;
+      align-items: center;
+    }
+    .dot { width: 12px; height: 12px; border-radius: 50%; }
+    .dot-r { background: #ff7b9c; }
+    .dot-y { background: #ffd166; }
+    .dot-g { background: #5eead4; }
+
+    .code-tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .code-tab {
+      background: transparent;
+      border: 1.5px solid #595070;
+      color: #d6cff0;
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+
+    .code-tab.active {
+      background: var(--pink);
+      border-color: var(--pink);
+      color: #fff;
+    }
+
+    .code-body {
+      padding: 18px 20px;
+      overflow-x: auto;
+      font-size: 0.86rem;
+      line-height: 1.65;
+      margin: 0;
+    }
+
+    .code-explain {
+      background: #f5f2ff;
+      border: 2px solid #dfd6ff;
+      border-radius: 18px;
+      padding: 16px 18px;
+      margin-top: 14px;
+      font-size: 0.93rem;
+    }
+
+    .terminal-box {
+      background: #1f1d29;
+      color: #d9f9ec;
+      border-radius: 20px;
+      padding: 18px;
+      border: 2.5px solid #3c3752;
+      margin-top: 18px;
+    }
+
+    .terminal-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .term-btn {
+      background: #332e47;
+      color: #ffd8e8;
+      border: 1.5px solid #564e75;
+      border-radius: 12px;
+      padding: 6px 12px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .term-btn:hover, .term-btn.active {
+      background: var(--mint);
+      color: #162e29;
+      border-color: var(--mint);
+      font-weight: 700;
+    }
+
+    .terminal-out {
+      margin: 0;
+      white-space: pre-wrap;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.82rem;
+      line-height: 1.55;
+      max-height: 300px;
+      overflow-y: auto;
+      color: #e6fff6;
+    }
+
+    /* File tree pills */
+    .arch-flow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 16px 0;
+    }
+    .arch-node {
+      background: #fff;
+      border: 2px solid var(--border);
+      border-radius: 18px;
+      padding: 12px 16px;
+      text-align: center;
+      min-width: 170px;
+      box-shadow: var(--shadow-sm);
+    }
+    .arch-arrow { font-size: 1.4rem; color: var(--pink); font-weight: 900; }
+
+    /* Footer */
+    footer {
+      margin-top: 44px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      padding: 24px;
+      background: #fff;
+      border: 2px solid var(--border);
+      border-radius: 26px;
+    }
+
+    .back-top {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      background: linear-gradient(135deg, var(--lavender), var(--pink));
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 11px 16px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      z-index: 800;
+      transition: transform 0.2s ease;
+    }
+    .back-top:hover { transform: translateY(-3px); }
+
+    @media (max-width: 880px) {
+      .hero { grid-template-columns: 1fr; padding: 26px 20px; }
+      .grid-2 { grid-template-columns: 1fr; }
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .quiz-options { grid-template-columns: 1fr; }
+      .navbar { border-radius: 22px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <nav class="navbar">
+    <a href="#top" class="brand">
+      <span>🌍</span>
+      <span>重力異常可愛小實驗室</span>
+      <span class="brand-badge">Problem 8-2</span>
+    </a>
+    <div class="nav-links">
+      <a href="#problem">📍 題目與情境</a>
+      <a href="#simulator">🎛️ 互動計算機</a>
+      <a href="#steps">📖 步驟與小測驗</a>
+      <a href="#code">💻 程式碼導覽</a>
+      <a href="#refs">📚 常數與資料來源</a>
+    </div>
+  </nav>
+
+  <main class="container" id="top">
+    <!-- HERO -->
+    <header class="hero">
+      <div>
+        <div class="hero-tag-row">
+          <span class="pill pill-pink">🧸 地球物理學作業 8-2</span>
+          <span class="pill pill-mint">✅ Python 12 項自測全過</span>
+          <span class="pill pill-sky">🌊 陸地 vs 海上雙情境</span>
+        </div>
+        <h1>
+          把地球的「體重計」變可愛！<br />
+          <span class="accent">自由空間異常 &amp; 布蓋異常</span> 完整互動報告
+        </h1>
+        <p>
+          整合 <code>problem_8-2.md</code>、<code>solution.md</code> 與 <code>README.md</code>，帶你從 1967 參考重力公式出發，透過互動圖解、即時模擬器、趣味隨堂考與 Python 原始碼剖析，搞懂「為什麼海上自由空間異常比陸地少了約 150 mGal」！
+        </p>
+        <div class="hero-actions">
+          <a href="#simulator" class="btn btn-primary">🎛️ 馬上玩重力模擬器</a>
+          <a href="#code" class="btn btn-soft">💻 探索 Python 計算程式</a>
+          <a href="REPORT.md" class="btn btn-soft">📝 查看整合版 REPORT.md</a>
+        </div>
+      </div>
+
+      <div class="mascot-stage">
+        <div class="float-anim">
+          <svg viewBox="0 0 240 190" width="215" height="170" aria-label="可愛地球與重力儀吉祥物">
+            <!-- Stars & sparkles -->
+            <text x="20" y="34" font-size="18">✨</text>
+            <text x="195" y="36" font-size="18">⭐</text>
+            <text x="204" y="148" font-size="16">💫</text>
+            <!-- Earth body -->
+            <circle cx="120" cy="100" r="64" fill="#74c0fc" stroke="#3a2e39" stroke-width="3.5" />
+            <!-- Cute continents -->
+            <path d="M84,64 C96,55 112,62 110,75 C108,86 92,89 83,81 C76,75 76,69 84,64 Z" fill="#63e6be" stroke="#3a2e39" stroke-width="2.5"/>
+            <path d="M135,76 C152,70 168,85 162,104 C156,118 138,116 132,102 C127,91 127,80 135,76 Z" fill="#63e6be" stroke="#3a2e39" stroke-width="2.5"/>
+            <path d="M90,118 C104,114 118,125 112,138 C104,146 86,142 84,130 C83,124 85,120 90,118 Z" fill="#63e6be" stroke="#3a2e39" stroke-width="2.5"/>
+            <!-- Kawaii eyes & blush -->
+            <circle cx="101" cy="98" r="5" fill="#3a2e39" />
+            <circle cx="139" cy="98" r="5" fill="#3a2e39" />
+            <circle cx="99" cy="96" r="1.8" fill="#ffffff" />
+            <circle cx="137" cy="96" r="1.8" fill="#ffffff" />
+            <ellipse cx="90" cy="108" rx="7" ry="4" fill="#ff8fab" opacity="0.75" />
+            <ellipse cx="150" cy="108" rx="7" ry="4" fill="#ff8fab" opacity="0.75" />
+            <path d="M112,108 Q120,116 128,108" fill="none" stroke="#3a2e39" stroke-width="3" stroke-linecap="round" />
+            <!-- Cute little gravimeter hat on top -->
+            <rect x="104" y="22" width="32" height="20" rx="7" fill="#ffd43b" stroke="#3a2e39" stroke-width="3"/>
+            <line x1="120" y1="22" x2="120" y2="12" stroke="#3a2e39" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="120" cy="10" r="4.5" fill="#ff6b9d" stroke="#3a2e39" stroke-width="2.5"/>
+            <text x="110" y="36" font-size="11" font-weight="bold" fill="#3a2e39">g!</text>
+          </svg>
+        </div>
+        <div class="mascot-bubble" id="mascotTip" title="點我換一句地球物理冷知識！">
+          💡 點地球君聽冷知識：1 mGal 只有正常重力的十萬分之一喔！
+        </div>
+      </div>
+    </header>
+
+    <!-- SECTION 1: PROBLEM & SCENARIO -->
+    <section id="problem">
+      <div class="section-head">
+        <h2 class="section-title">
+          <span class="icon-badge" style="background: var(--pink-soft);">📍</span>
+          題目任務書 &amp; 陸地／海上情境切換
+        </h2>
+        <div class="toggle-group" role="tablist" aria-label="測站情境切換">
+          <button class="toggle-btn active" id="btnLandScene" onclick="setScene('land')">⛰️ (a) 陸地測站</button>
+          <button class="toggle-btn" id="btnSeaScene" onclick="setScene('sea')">🌊 (b) 海上測站</button>
+        </div>
+      </div>
+
+      <div class="grid-4" style="margin-bottom: 18px;">
+        <div class="stat-card">
+          <div class="emoji">🧭</div>
+          <div class="label">緯度 Latitude (φ)</div>
+          <div class="val">48.1195° N</div>
+          <div class="sub">決定 1967 理論重力 g_t</div>
+        </div>
+        <div class="stat-card">
+          <div class="emoji">🗺️</div>
+          <div class="label">經度 Longitude (λ)</div>
+          <div class="val">12.1878° E</div>
+          <div class="sub">僅標定位置，不參與公式！</div>
+        </div>
+        <div class="stat-card">
+          <div class="emoji" id="cardHeightEmoji">⛰️</div>
+          <div class="label" id="cardHeightLabel">陸地海拔 h</div>
+          <div class="val">487.9 m</div>
+          <div class="sub" id="cardHeightSub">(b) 題改為海面 h=0, 水深 487.9 m</div>
+        </div>
+        <div class="stat-card">
+          <div class="emoji">⚖️</div>
+          <div class="label">觀測重力 g_obs</div>
+          <div class="val">980,717.39</div>
+          <div class="sub">單位：mGal (10⁻⁵ m/s²)</div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <!-- Interactive Cross-section SVG -->
+        <div class="card">
+          <h3 style="margin-top:0;">🎨 互動剖面圖：<span id="sceneTitle">(a) 陸地測站（海拔 487.9 m）</span></h3>
+          <div class="scene-box">
+            <svg id="sceneSvg" viewBox="0 0 480 260" width="100%" height="240" aria-label="陸地與海上測站剖面示意圖">
+              <!-- Sky -->
+              <rect x="0" y="0" width="480" height="260" fill="#eef8ff" />
+              <!-- Fluffy clouds -->
+              <g fill="#ffffff" opacity="0.9">
+                <circle cx="70" cy="40" r="16"/><circle cx="88" cy="36" r="20"/><circle cx="108" cy="41" r="15"/>
+                <circle cx="350" cy="48" r="14"/><circle cx="368" cy="44" r="18"/><circle cx="386" cy="49" r="13"/>
+              </g>
+
+              <!-- Sea Level Dashed Line -->
+              <line x1="15" y1="150" x2="465" y2="150" stroke="#3b82f6" stroke-width="2.5" stroke-dasharray="7 5" />
+              <text x="20" y="143" font-size="12" font-weight="bold" fill="#2563eb">海平面基準面 (Geoid / h = 0)</text>
+
+              <!-- LAND GROUP -->
+              <g id="svgLandGroup">
+                <!-- Crust below sea level -->
+                <rect x="0" y="150" width="480" height="110" fill="#d9c2a3" />
+                <!-- Rock plateau above sea level -->
+                <path d="M120,150 L165,86 L315,86 L360,150 Z" fill="#e6b88a" stroke="#3a2e39" stroke-width="2.5"/>
+                <text x="240" y="124" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#5a3821">
+                  岩石平板 ρ = 2.67 g/cm³ (厚 487.9 m)
+                </text>
+                <!-- Gravimeter station on plateau -->
+                <rect x="224" y="62" width="32" height="24" rx="6" fill="#ff6b9d" stroke="#3a2e39" stroke-width="2.5"/>
+                <text x="240" y="78" text-anchor="middle" font-size="11" font-weight="bold" fill="#fff">測站</text>
+                <!-- Height arrow -->
+                <line x1="382" y1="86" x2="382" y2="150" stroke="#ff6b9d" stroke-width="2.5"/>
+                <text x="390" y="120" font-size="12" font-weight="bold" fill="#c83268">h = 487.9 m</text>
+                <text x="240" y="205" text-anchor="middle" font-size="13" font-weight="bold" fill="#4e3629">
+                  FAC = +150.27 mGal (補回高度) ｜ BC = +54.64 mGal (扣掉岩石)
+                </text>
+              </g>
+
+              <!-- SEA GROUP -->
+              <g id="svgSeaGroup" style="display:none;">
+                <!-- Ocean water layer -->
+                <rect x="0" y="150" width="480" height="62" fill="#74c0fc" opacity="0.82" />
+                <!-- Seafloor crust -->
+                <rect x="0" y="212" width="480" height="48" fill="#c9b29b" />
+                <line x1="0" y1="212" x2="480" y2="212" stroke="#3a2e39" stroke-width="2.5"/>
+                <!-- Cute boat at sea level -->
+                <path d="M202,134 L278,134 L268,150 L212,150 Z" fill="#ff9472" stroke="#3a2e39" stroke-width="2.5"/>
+                <rect x="226" y="114" width="28" height="20" rx="5" fill="#ffd43b" stroke="#3a2e39" stroke-width="2.5"/>
+                <text x="240" y="128" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#3a2e39">船測</text>
+                <!-- Depth arrow -->
+                <line x1="362" y1="150" x2="362" y2="212" stroke="#1864ab" stroke-width="2.5"/>
+                <text x="370" y="185" font-size="12" font-weight="bold" fill="#1864ab">水深 h_w = 487.9 m</text>
+                <text x="240" y="185" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#0b3c6e">
+                  海水 ρ_w = 1.03 g/cm³（比地殼 2.67 輕！）
+                </text>
+                <text x="240" y="240" text-anchor="middle" font-size="13" font-weight="bold" fill="#4e3629">
+                  h = 0 → FAC = 0 ｜ BC_s = −33.52 mGal (負校正＝補回虧損)
+                </text>
+              </g>
+            </svg>
+          </div>
+          <p id="sceneDesc" style="margin: 12px 0 0; color: var(--muted); font-size: 0.94rem;">
+            在陸地上，測站站在 487.9 m 高的地方，離地心較遠所以需要 <strong>+150.273 mGal 的 FAC</strong> 拉回海平面；同時腳下多了一層岩石平板，必須扣掉 <strong>+54.645 mGal 的 BC</strong>。
+          </p>
+        </div>
+
+        <!-- Quick Answer Summary -->
+        <div class="card">
+          <h3 style="margin-top:0;">📊 題目要求項目 &amp; 標準解答一覽</h3>
+          <table class="result-table">
+            <thead>
+              <tr>
+                <th>項目</th>
+                <th style="text-align:right;">(a) 陸地 (mGal)</th>
+                <th style="text-align:right;">(b) 海上 (mGal)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>i) 理論重力 g_t</td>
+                <td class="num">980,900.9082</td>
+                <td class="num">980,900.9082</td>
+              </tr>
+              <tr>
+                <td>ii) 自由空間校正 FAC</td>
+                <td class="num" style="color:#167c65;">+150.2732</td>
+                <td class="num" style="color:#766775;">0.0000</td>
+              </tr>
+              <tr>
+                <td>iii) 布蓋校正 BC / BC_s</td>
+                <td class="num" style="color:#c83268;">+54.6448</td>
+                <td class="num" style="color:#1f6bc2;">−33.5187</td>
+              </tr>
+              <tr>
+                <td>iv) 自由空間異常 Δg_fa</td>
+                <td class="num">−33.2450</td>
+                <td class="num" style="color:#c83268;">−183.5182</td>
+              </tr>
+              <tr>
+                <td>v) 布蓋異常 Δg_B / Δg_Bs</td>
+                <td class="num">−87.8898</td>
+                <td class="num" style="color:#5b3cc4;">−149.9995</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="highlight-diff">
+            <strong>🔍 一眼看懂差異：</strong> 海上測站沒有海拔高度（<code>h = 0</code>），所以少了 <strong>+150.2732 mGal</strong> 的 FAC，導致海上自由空間異常剛好比陸地少了約 <strong>150.27 mGal</strong>！
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: INTERACTIVE CALCULATOR -->
+    <section id="simulator">
+      <div class="section-head">
+        <h2 class="section-title">
+          <span class="icon-badge" style="background: var(--butter-soft);">🎛️</span>
+          互動式重力異常計算機 &amp; 瀑布流視覺化
+        </h2>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+          <div class="toggle-group">
+            <button class="toggle-btn active" id="btnUnitMgal" onclick="setUnit('mgal')">mGal</button>
+            <button class="toggle-btn" id="btnUnitSi" onclick="setUnit('si')">SI (10⁻⁵ m/s²)</button>
+          </div>
+          <button class="btn btn-soft" onclick="resetSim()" style="padding:8px 14px; font-size:0.86rem;">↺ 重置作業預設值</button>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <!-- Controls -->
+        <div class="card sim-controls">
+          <div class="control-row">
+            <div class="control-head">
+              <span>🧭 測站緯度 φ (deg)</span>
+              <span class="pill pill-sky" id="phiDegReadout">48.1195°</span>
+            </div>
+            <div class="control-inputs">
+              <input type="range" id="inPhiRange" min="0" max="90" step="0.01" value="48.1195" />
+              <input type="number" id="inPhi" min="0" max="90" step="0.0001" value="48.1195" />
+            </div>
+            <div class="preset-row">
+              <button class="chip-btn" onclick="setPhi(0)">🌴 赤道 0°</button>
+              <button class="chip-btn" onclick="setPhi(25.033)">🧋 台北 25.03°</button>
+              <button class="chip-btn" onclick="setPhi(48.1195)">📌 本題 48.1195°</button>
+              <button class="chip-btn" onclick="setPhi(90)">🐧 極點 90°</button>
+            </div>
+          </div>
+
+          <div class="control-row">
+            <div class="control-head">
+              <span>⛰️ 高度 h / 🌊 水深 h_w (m)</span>
+              <span class="pill pill-pink" id="hReadout">487.9 m</span>
+            </div>
+            <div class="control-inputs">
+              <input type="range" id="inHRange" min="0" max="3000" step="0.1" value="487.9" />
+              <input type="number" id="inH" min="0" max="10000" step="0.1" value="487.9" />
+            </div>
+          </div>
+
+          <div class="control-row">
+            <div class="control-head">
+              <span>⚖️ 觀測重力 g_obs (mGal)</span>
+              <span class="pill pill-butter">實測輸入</span>
+            </div>
+            <div class="control-inputs">
+              <input type="range" id="inGRange" min="978000" max="983500" step="0.01" value="980717.39" />
+              <input type="number" id="inG" min="970000" max="990000" step="0.01" value="980717.39" />
+            </div>
+          </div>
+
+          <div class="grid-2" style="gap:10px;">
+            <div class="control-row">
+              <div class="control-head"><span>🪨 地殼密度 ρ_c</span></div>
+              <input type="number" id="inRhoLand" min="1.0" max="4.0" step="0.01" value="2.67" style="width:100%;" />
+            </div>
+            <div class="control-row">
+              <div class="control-head"><span>🌊 海水密度 ρ_w</span></div>
+              <input type="number" id="inRhoWater" min="0.8" max="1.5" step="0.01" value="1.03" style="width:100%;" />
+            </div>
+          </div>
+
+          <div class="control-row" style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+            <div>
+              <strong>📐 常數模式（對應程式 <code>rounded</code> 參數）</strong>
+              <div style="font-size:0.8rem; color:var(--muted);">預設為講義四捨五入率（0.308 / 0.112 / -0.0687）；僅在預設密度 2.67 / 1.03 時套用講義近似值</div>
+            </div>
+            <label style="display:flex; align-items:center; gap:8px; font-weight:700; cursor:pointer; white-space:nowrap;">
+              <input type="checkbox" id="inRounded" checked style="width:18px; height:18px; accent-color:var(--mint);" />
+              <span>rounded=True</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Live Outputs & Bar Chart -->
+        <div class="card">
+          <h3 style="margin-top:0;">📈 即時計算結果 &amp; 異常比較長條圖</h3>
+          <table class="result-table">
+            <thead>
+              <tr>
+                <th>計算指標</th>
+                <th style="text-align:right;">(a) 陸地</th>
+                <th style="text-align:right;">(b) 海上</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>理論重力 g_t</td>
+                <td class="num" id="simGtLand">—</td>
+                <td class="num" id="simGtSea">—</td>
+              </tr>
+              <tr>
+                <td>自由空間校正 FAC</td>
+                <td class="num" id="simFacLand" style="color:#167c65;">—</td>
+                <td class="num" id="simFacSea">—</td>
+              </tr>
+              <tr>
+                <td>布蓋校正 BC / BC_s</td>
+                <td class="num" id="simBcLand" style="color:#c83268;">—</td>
+                <td class="num" id="simBcSea" style="color:#1f6bc2;">—</td>
+              </tr>
+              <tr>
+                <td>自由空間異常 Δg_fa</td>
+                <td class="num" id="simDfaLand">—</td>
+                <td class="num" id="simDfaSea">—</td>
+              </tr>
+              <tr>
+                <td>布蓋異常 Δg_B / Δg_Bs</td>
+                <td class="num" id="simDbLand">—</td>
+                <td class="num" id="simDbSea">—</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div style="margin-top:16px;">
+            <div style="font-weight:700; font-size:0.88rem; margin-bottom:8px; color:var(--muted);">
+              📊 異常值直覺比較（負值代表地下質量虧損）
+            </div>
+            <svg id="barChartSvg" viewBox="0 0 440 170" width="100%" height="165" style="background:#fffafc; border:1.5px solid var(--border); border-radius:16px;">
+              <!-- Zero axis dynamically positioned -->
+            </svg>
+          </div>
+
+          <div class="highlight-diff" id="simInsight">
+            正在計算...
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: STEP-BY-STEP + QUIZ -->
+    <section id="steps">
+      <div class="section-head">
+        <h2 class="section-title">
+          <span class="icon-badge" style="background: var(--lavender-soft);">📖</span>
+          逐步推導拆解 &amp; 物理意義隨堂考
+        </h2>
+      </div>
+
+      <div class="card" style="margin-bottom: 22px;">
+        <div class="step-tabs">
+          <button class="step-pill active" onclick="showStep(0, this)">① 1967 理論重力 g_t</button>
+          <button class="step-pill" onclick="showStep(1, this)">② 自由空間校正 FAC</button>
+          <button class="step-pill" onclick="showStep(2, this)">③ 陸地布蓋校正 BC</button>
+          <button class="step-pill" onclick="showStep(3, this)">④ 陸地兩大異常 Δg_fa &amp; Δg_B</button>
+          <button class="step-pill" onclick="showStep(4, this)">⑤ 海上計算與 150 mGal 之謎</button>
+          <button class="step-pill" onclick="showStep(5, this)">⑥ 地下構造物理解讀</button>
+        </div>
+        <div class="step-panel" id="stepPanel"></div>
+      </div>
+
+      <!-- Mini Quiz -->
+      <div class="quiz-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+          <h3 style="margin:0;">🎯 地球物理可愛隨堂小測驗（共 4 題）</h3>
+          <span class="pill pill-mint" id="quizScoreBadge">目前得分：0 / 4</span>
+        </div>
+        <div id="quizContainer" style="margin-top: 12px;"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: PYTHON CODE WALKTHROUGH -->
+    <section id="code">
+      <div class="section-head">
+        <h2 class="section-title">
+          <span class="icon-badge" style="background: var(--mint-soft);">💻</span>
+          計算用 Python 程式碼深度介紹（<code>src/gravity_anomaly.py</code>）
+        </h2>
+        <span class="pill pill-lav">🐍 僅用 Python 3.9+ 標準庫 • 零外部套件依賴</span>
+      </div>
+
+      <div class="card">
+        <p style="margin-top:0; color:var(--muted);">
+          本專案把課堂講義的公式寫成乾淨、模組化且可自動化測試的 Python 程式。資料（<code>data/station.json</code>）、核心計算（<code>src/gravity_anomaly.py</code>）與輸出報告（<code>outputs/</code>）完全分離，方便重複利用或切換不同測站。
+        </p>
+
+        <div class="arch-flow">
+          <div class="arch-node" style="border-color:#ffd1e1; background:#fff7fa;">
+            <div style="font-size:1.4rem;">📄</div>
+            <strong>data/station.json</strong>
+            <div style="font-size:0.78rem; color:var(--muted);">測站經緯度、海拔、水深、觀測重力</div>
+          </div>
+          <div class="arch-arrow">➜</div>
+          <div class="arch-node" style="border-color:#b7dcff; background:#f2f8ff;">
+            <div style="font-size:1.4rem;">🐍</div>
+            <strong>src/gravity_anomaly.py</strong>
+            <div style="font-size:0.78rem; color:var(--muted);">純函式公式 + 12 項自測</div>
+          </div>
+          <div class="arch-arrow">➜</div>
+          <div class="arch-node" style="border-color:#a9efe0; background:#f0fdf9;">
+            <div style="font-size:1.4rem;">📦</div>
+            <strong>outputs/results.json &amp; report.txt</strong>
+            <div style="font-size:0.78rem; color:var(--muted);">機器可讀 JSON + 純文字報告</div>
+          </div>
+        </div>
+
+        <div class="code-shell">
+          <div class="code-topbar">
+            <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap;">
+              <div class="dots">
+                <span class="dot dot-r"></span>
+                <span class="dot dot-y"></span>
+                <span class="dot dot-g"></span>
+              </div>
+              <div class="code-tabs">
+                <button class="code-tab active" onclick="showCodeTab(0, this)">① 常數與 Dataclasses</button>
+                <button class="code-tab" onclick="showCodeTab(1, this)">② 核心計算公式</button>
+                <button class="code-tab" onclick="showCodeTab(2, this)">③ solve 與 CLI 流程</button>
+                <button class="code-tab" onclick="showCodeTab(3, this)">④ 12 項 --self-test</button>
+              </div>
+            </div>
+            <button class="code-tab" id="copyCodeBtn" onclick="copyCurrentCode()">📋 複製程式碼</button>
+          </div>
+          <pre class="code-body mono" id="codeViewer"></pre>
+        </div>
+
+        <div class="code-explain" id="codeExplain"></div>
+
+        <!-- Interactive Mock Terminal -->
+        <div class="terminal-box">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+            <strong style="color:#ffd43b;">🖥️ 互動式模擬終端機（點選指令看真實輸出）</strong>
+            <span style="font-size:0.78rem; color:#a9a2c4;">輸出內容取自實機執行結果</span>
+          </div>
+          <div class="terminal-btns">
+            <button class="term-btn active" onclick="runMockCmd('selftest', this)">python src/gravity_anomaly.py --self-test</button>
+            <button class="term-btn" onclick="runMockCmd('run', this)">python src/gravity_anomaly.py</button>
+            <button class="term-btn" onclick="runMockCmd('station', this)">cat data/station.json</button>
+            <button class="term-btn" onclick="runMockCmd('results', this)">cat outputs/results.json</button>
+          </div>
+          <pre class="terminal-out" id="terminalOut"></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: CONSTANTS COMPARISON & REFERENCES -->
+    <section id="refs">
+      <div class="section-head">
+        <h2 class="section-title">
+          <span class="icon-badge" style="background: var(--sky-soft);">📚</span>
+          常數近似比較、補充說明與資料來源
+        </h2>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3 style="margin-top:0;">⚖️ 講義四捨五入常數 vs 未四捨五入精確值</h3>
+          <table class="result-table">
+            <thead>
+              <tr>
+                <th>校正項目</th>
+                <th>講義採用值</th>
+                <th>未四捨五入值</th>
+                <th>對本題的影響</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>FAC</td>
+                <td class="mono">0.308</td>
+                <td class="mono">0.3086</td>
+                <td>約差 0.29 mGal</td>
+              </tr>
+              <tr>
+                <td>BC（陸地）</td>
+                <td class="mono">0.112</td>
+                <td class="mono">0.0419×2.67 = 0.111873</td>
+                <td>54.645 vs 54.583 mGal（差 0.062）</td>
+              </tr>
+              <tr>
+                <td>BC_s（海上）</td>
+                <td class="mono">−0.0687</td>
+                <td class="mono">0.0419×(−1.64) = −0.068716</td>
+                <td>−33.519 vs −33.527 mGal（差 0.008）</td>
+              </tr>
+            </tbody>
+          </table>
+          <p style="font-size:0.88rem; color:var(--muted); margin-bottom:0;">
+            📌 注意：本題計算的是 <strong>Simple Bouguer Anomaly（簡單布蓋異常）</strong>，不包含地形校正（terrain correction）與地球曲率校正（curvature correction）。
+          </p>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-top:0;">🔗 參考文獻與資料來源</h3>
+          <ul style="padding-left:20px; margin:0; font-size:0.92rem; display:flex; flex-direction:column; gap:10px;">
+            <li><strong>老師講義（主要來源）</strong>：課堂投影片「地球重力場」「重力場異常」「自由空間校正 (FAC)」「布蓋重力場異常」「On land / At sea」。</li>
+            <li><a href="https://en.wikipedia.org/wiki/Free-air_gravity_anomaly" target="_blank" rel="noopener">Wikipedia — Free-air gravity anomaly</a>（自由空間異常定義）</li>
+            <li><a href="https://help.seequent.com/Oasismontaj/2023.2/Content/gxhelp/g/geosoft_gx_gravity_FreeAirandBouguerAnomaly.htm" target="_blank" rel="noopener">Seequent / Oasis montaj — Free Air and Bouguer Anomaly</a>（陸地與海上水深處理）</li>
+            <li><a href="https://www2.tulane.edu/~sanelson/eens634/Hmwk1GravityAnomalies.pdf" target="_blank" rel="noopener">Tulane University EEENS 6340/4340 Homework I</a>（標準計算作法，網路常見 0.3086 mGal/m）</li>
+            <li><a href="https://glossary.slb.com/terms/b/bouguer_anomaly" target="_blank" rel="noopener">SLB Glossary — Bouguer anomaly</a>（名詞定義）</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div style="font-size:1.1rem; font-weight:900; color:var(--ink); margin-bottom:6px;">
+        🌸 Homework 7 — Problem 8-2 地球物理學互動報告完成！
+      </div>
+      <div>
+        在 GitHub Repository 中啟用 <strong>Settings → Pages → Deploy from branch (main / root)</strong> 即可直接公開這個可愛的 <code>index.html</code> 網站 🎀
+      </div>
+    </footer>
+  </main>
+
+  <button class="back-top" onclick="window.scrollTo({top:0, behavior:'smooth'})">🚀 回頂端</button>
+
+  <script>
+    // =========================================================
+    // 1. Scroll progress bar & Mascot cute tips
+    // =========================================================
+    window.addEventListener("scroll", () => {
+      const h = document.documentElement;
+      const scrolled = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+      document.getElementById("scrollProgress").style.width = `${Math.min(100, Math.max(0, scrolled))}%`;
+    });
+
+    const mascotTips = [
+      "💡 點地球君聽冷知識：1 mGal 只有正常重力的十萬分之一喔！",
+      "⛰️ 海拔越高離地心越遠，重力會變小，所以 FAC 要「加回」+0.308h！",
+      "🌊 緯度 48.1195° 的理論重力高達 980,900.91 mGal，因為地球兩極較扁！",
+      "🧭 經度 λ=12.1878° E 不參與計算，只用來標記測站位置喔！",
+      "🧪 src/gravity_anomaly.py 內建 12 項 --self-test，改動公式都不怕算錯！"
+    ];
+    let tipIdx = 0;
+    document.getElementById("mascotTip").addEventListener("click", () => {
+      tipIdx = (tipIdx + 1) % mascotTips.length;
+      document.getElementById("mascotTip").textContent = mascotTips[tipIdx];
+    });
+
+    // =========================================================
+    // 2. Scenario Switcher (Land vs Sea SVG)
+    // =========================================================
+    function setScene(mode) {
+      const btnLand = document.getElementById("btnLandScene");
+      const btnSea = document.getElementById("btnSeaScene");
+      const svgLand = document.getElementById("svgLandGroup");
+      const svgSea = document.getElementById("svgSeaGroup");
+      const title = document.getElementById("sceneTitle");
+      const desc = document.getElementById("sceneDesc");
+      const hEmoji = document.getElementById("cardHeightEmoji");
+      const hLabel = document.getElementById("cardHeightLabel");
+
+      if (mode === "land") {
+        btnLand.className = "toggle-btn active";
+        btnSea.className = "toggle-btn";
+        svgLand.style.display = "block";
+        svgSea.style.display = "none";
+        title.textContent = "(a) 陸地測站（海拔 487.9 m）";
+        hEmoji.textContent = "⛰️";
+        hLabel.textContent = "陸地海拔 h";
+        desc.innerHTML = '在陸地上，測站站在 487.9 m 高的地方，離地心較遠所以需要 <strong>+150.273 mGal 的 FAC</strong> 拉回海平面；同時腳下多了一層岩石平板，必須扣掉 <strong>+54.645 mGal 的 BC</strong>。';
+      } else {
+        btnLand.className = "toggle-btn";
+        btnSea.className = "toggle-btn sea-active";
+        svgLand.style.display = "none";
+        svgSea.style.display = "block";
+        title.textContent = "(b) 海上測站（水深 487.9 m，測站位於海面）";
+        hEmoji.textContent = "🌊";
+        hLabel.textContent = "海洋水深 h_w";
+        desc.innerHTML = '在海上，測站位於海面 <strong>h = 0</strong>，因此 <strong>FAC = 0</strong>，自由空間異常少了 150.273 mGal！同時水層（1.03 g/cm³）比地殼（2.67 g/cm³）輕，所以 <strong>BC_s = −33.519 mGal</strong>，減去負值等於補回 33.519 mGal。';
+      }
+    }
+
+    // =========================================================
+    // 3. Interactive Gravity Simulator (mirrors Python formulas)
+    // =========================================================
+    let currentUnit = "mgal";
+
+    const G_EQUATOR = 978031.85;
+    const C2 = 0.005278895;
+    const C4 = 0.000023462;
+    const FAC_RATE = 0.308;
+    const BC_COEFF = 0.0419;
+
+    function calcTheoreticalGravity(phiDeg) {
+      const phi = (phiDeg * Math.PI) / 180;
+      const s2 = Math.sin(phi) ** 2;
+      return G_EQUATOR * (1 + C2 * s2 + C4 * s2 * s2);
+    }
+
+    function fmt(val, signed = false) {
+      if (currentUnit === "si") {
+        // 1 mGal = 1e-5 m/s^2 -> show in 10^-5 m/s^2 (same numeric) or actual m/s^2; let's display exact m/s^2 in scientific/fixed
+        const mps2 = val * 1e-5;
+        const sign = signed && mps2 > 0 ? "+" : "";
+        return `${sign}${mps2.toFixed(6)} m/s²`;
+      }
+      const sign = signed && val > 0 ? "+" : "";
+      return `${sign}${val.toLocaleString("en-US", { minimumFractionDigits: 4, maximumFractionDigits: 4 })} mGal`;
+    }
+
+    function updateSimulator() {
+      const phi = parseFloat(document.getElementById("inPhi").value) || 0;
+      const h = parseFloat(document.getElementById("inH").value) || 0;
+      const gObs = parseFloat(document.getElementById("inG").value) || 0;
+      const rhoLand = parseFloat(document.getElementById("inRhoLand").value) || 2.67;
+      const rhoWater = parseFloat(document.getElementById("inRhoWater").value) || 1.03;
+      const rounded = document.getElementById("inRounded").checked;
+
+      document.getElementById("phiDegReadout").textContent = `${phi.toFixed(4)}°`;
+      document.getElementById("hReadout").textContent = `${h.toFixed(1)} m`;
+
+      const gt = calcTheoreticalGravity(phi);
+      const facLand = FAC_RATE * h;
+      const facSea = 0;
+
+      const useHandoutLandRate = rounded && Math.abs(rhoLand - 2.67) < 1e-6;
+      const useHandoutSeaRate = rounded && Math.abs(rhoLand - 2.67) < 1e-6 && Math.abs(rhoWater - 1.03) < 1e-6;
+
+      const bcLand = useHandoutLandRate ? 0.112 * h : BC_COEFF * rhoLand * h;
+      const bcSea = useHandoutSeaRate ? -0.0687 * h : BC_COEFF * (rhoWater - rhoLand) * h;
+
+      const dfaLand = gObs - gt + facLand;
+      const dbLand = dfaLand - bcLand;
+
+      const dfaSea = gObs - gt + facSea;
+      const dbSea = dfaSea - bcSea;
+
+      document.getElementById("simGtLand").textContent = fmt(gt);
+      document.getElementById("simGtSea").textContent = fmt(gt);
+      document.getElementById("simFacLand").textContent = fmt(facLand, true);
+      document.getElementById("simFacSea").textContent = fmt(facSea, false);
+      document.getElementById("simBcLand").textContent = fmt(bcLand, true);
+      document.getElementById("simBcSea").textContent = fmt(bcSea, true);
+      document.getElementById("simDfaLand").textContent = fmt(dfaLand, true);
+      document.getElementById("simDfaSea").textContent = fmt(dfaSea, true);
+      document.getElementById("simDbLand").textContent = fmt(dbLand, true);
+      document.getElementById("simDbSea").textContent = fmt(dbSea, true);
+
+      const diffFa = dfaSea - dfaLand;
+      document.getElementById("simInsight").innerHTML =
+        `✨ <strong>即時物理解析：</strong> 目前條件下，海上自由空間異常比陸地差了 <strong>${diffFa.toFixed(2)} mGal</strong>（正好等於 <code>-FAC</code>）。` +
+        (dbLand < 0
+          ? ` 陸地布蓋異常為負（<code>${dbLand.toFixed(2)} mGal</code>），代表地下可能有低密度<strong>質量虧損</strong>（如沉積盆地或山根）。`
+          : ` 陸地布蓋異常為正（<code>+${dbLand.toFixed(2)} mGal</code>），代表地下可能有高密度<strong>質量過剩</strong>構造。`);
+
+      drawBarChart([
+        { label: "(a) 陸地 Δg_fa", val: dfaLand, color: "#ff7b9c" },
+        { label: "(a) 陸地 Δg_B",  val: dbLand,  color: "#9c7bff" },
+        { label: "(b) 海上 Δg_fa", val: dfaSea,  color: "#5aa9ff" },
+        { label: "(b) 海上 Δg_Bs", val: dbSea,   color: "#38c9a8" }
+      ]);
+    }
+
+    function drawBarChart(items) {
+      const svg = document.getElementById("barChartSvg");
+      const maxAbs = Math.max(200, ...items.map(d => Math.abs(d.val) * 1.15));
+      const leftX = 128;
+      const rightX = 416;
+      const centerX = (leftX + rightX) / 2;
+      const halfW = (rightX - leftX) / 2;
+
+      let html = `<line x1="${centerX}" y1="14" x2="${centerX}" y2="152" stroke="#766775" stroke-width="1.8" stroke-dasharray="4 3"/>`;
+      html += `<text x="${centerX}" y="164" text-anchor="middle" font-size="10.5" fill="#766775" font-weight="bold">0 mGal</text>`;
+
+      items.forEach((item, idx) => {
+        const y = 24 + idx * 32;
+        const w = (Math.abs(item.val) / maxAbs) * halfW;
+        const x = item.val >= 0 ? centerX : centerX - w;
+        const textX = item.val >= 0 ? Math.min(410, centerX + w + 5) : Math.max(132, centerX - w - 5);
+        const anchor = item.val >= 0 ? "start" : "end";
+
+        html += `<text x="12" y="${y + 14}" font-size="11.5" font-weight="bold" fill="#3a2e39">${item.label}</text>`;
+        html += `<rect x="${x}" y="${y}" width="${Math.max(2, w)}" height="20" rx="7" fill="${item.color}" opacity="0.88"/>`;
+        html += `<text x="${item.val >= 0 ? centerX + w + 5 : centerX - w - 5}" y="${y + 14}" text-anchor="${anchor}" font-size="10.5" font-weight="bold" fill="#3a2e39">${item.val.toFixed(1)}</text>`;
+      });
+      svg.innerHTML = html;
+    }
+
+    function bindPair(rangeId, numId) {
+      const r = document.getElementById(rangeId);
+      const n = document.getElementById(numId);
+      r.addEventListener("input", () => { n.value = r.value; updateSimulator(); });
+      n.addEventListener("input", () => { r.value = n.value; updateSimulator(); });
+    }
+    bindPair("inPhiRange", "inPhi");
+    bindPair("inHRange", "inH");
+    bindPair("inGRange", "inG");
+    document.getElementById("inRhoLand").addEventListener("input", updateSimulator);
+    document.getElementById("inRhoWater").addEventListener("input", updateSimulator);
+    document.getElementById("inRounded").addEventListener("change", updateSimulator);
+
+    function setPhi(val) {
+      document.getElementById("inPhi").value = val;
+      document.getElementById("inPhiRange").value = val;
+      updateSimulator();
+    }
+
+    function setUnit(u) {
+      currentUnit = u;
+      document.getElementById("btnUnitMgal").className = u === "mgal" ? "toggle-btn active" : "toggle-btn";
+      document.getElementById("btnUnitSi").className = u === "si" ? "toggle-btn active" : "toggle-btn";
+      updateSimulator();
+    }
+
+    function resetSim() {
+      document.getElementById("inPhi").value = 48.1195;
+      document.getElementById("inPhiRange").value = 48.1195;
+      document.getElementById("inH").value = 487.9;
+      document.getElementById("inHRange").value = 487.9;
+      document.getElementById("inG").value = 980717.39;
+      document.getElementById("inGRange").value = 980717.39;
+      document.getElementById("inRhoLand").value = 2.67;
+      document.getElementById("inRhoWater").value = 1.03;
+      document.getElementById("inRounded").checked = true;
+      updateSimulator();
+    }
+
+    // =========================================================
+    // 4. Step-by-Step Guide
+    // =========================================================
+    const stepsData = [
+      {
+        title: "① (a)-i 理論重力 g_t（1967 參考重力公式）",
+        body: `
+          <p>計算同緯度下「理想參考橢球」應有的表面重力，已同時考慮<strong>地球扁率</strong>（赤道半徑較大）與<strong>地球自轉離心力</strong>：</p>
+          <div class="math-box">g_t = 978,031.85 × (1 + 0.005278895 sin²φ + 0.000023462 sin⁴φ)</div>
+          <ul>
+            <li>代入 φ = 48.1195°：<code>sin(φ) = 0.74453879</code>，<code>sin²(φ) = 0.55433801</code>，<code>sin⁴(φ) = 0.30729063</code></li>
+            <li>括號內值 = <code>1.002933501823</code></li>
+            <li>結果：<strong>g_t = 980,900.9082 mGal</strong>（經度 12.1878° E 不參與計算！）</li>
+          </ul>`
+      },
+      {
+        title: "② (a)-ii 自由空間校正 FAC",
+        body: `
+          <p>測站海拔越高（h = 487.9 m），離地心越遠，重力按 <code>dg/dR ≈ -0.308 mGal/m</code> 減小。把觀測值拉回海平面基準時要<strong>加回</strong>這段損失：</p>
+          <div class="math-box">FAC = 0.308 × h = 0.308 × 487.9 = +150.2732 mGal</div>
+          <p style="margin-bottom:0;">💡 注意：這個步驟只校正「高度距離」，假設測站與海平面之間是「空氣（自由空間）」，還沒處理中間岩石的引力。</p>`
+      },
+      {
+        title: "③ (a)-iii 陸地布蓋校正 BC",
+        body: `
+          <p>測站與海平面之間這層 487.9 m 厚的岩石（視為無限水平平板，標準花崗岩密度 ρ = 2.67 g/cm³）本身有額外重力吸引，讓測值偏大，因此必須<strong>減去</strong>它：</p>
+          <div class="math-box">BC = 0.0419 × ρ × h ≈ 0.112 × 487.9 = +54.6448 mGal</div>
+          <p style="margin-bottom:0;">📌 若不四捨五入（0.0419 × 2.67 = 0.111873），則為 <code>54.5828 mGal</code>，兩者僅差 0.062 mGal。</p>`
+      },
+      {
+        title: "④ (a)-iv, v 陸地自由空間異常與布蓋異常",
+        body: `
+          <div class="math-box">
+            Δg_fa = g_obs − g_t + FAC = 980,717.39 − 980,900.9082 + 150.2732 = <strong>−33.2450 mGal</strong><br/>
+            Δg_B  = Δg_fa − BC      = −33.2450 − 54.6448                    = <strong>−87.8898 mGal</strong>
+          </div>
+          <p style="margin-bottom:0;">換算為國際標準單位（1 mGal = 10⁻⁵ m/s²）：Δg_fa ≈ <code>−3.32 × 10⁻⁴ m/s²</code>，Δg_B ≈ <code>−8.79 × 10⁻⁴ m/s²</code>。</p>`
+      },
+      {
+        title: "⑤ (b) 海上測站：為什麼自由空間異常少了約 150 mGal？",
+        body: `
+          <p>測站搬到海面上（<code>h = 0</code>），但下方有水深 <code>h_w = 487.9 m</code>，緯度與觀測重力不變：</p>
+          <div class="math-box">
+            h = 0 → FAC = 0<br/>
+            Δg_fa(sea) = 980,717.39 − 980,900.9082 + 0 = <strong>−183.5182 mGal</strong><br/>
+            BC_s = 0.0419 × (1.03 − 2.67) × h_w = −0.0687 × 487.9 = <strong>−33.5187 mGal</strong><br/>
+            Δg_Bs = −183.5182 − (−33.5187) = <strong>−149.9995 mGal</strong>（約 −150.00 mGal）
+          </div>
+          <p style="margin-bottom:0;">🌊 <strong>關鍵原因：</strong> 陸地測站算 Δg_fa 時加了 +150.273 mGal 的高度校正；海上測站在海平面（h=0）沒有這個高度折扣，所以少了整整 150.273 mGal！</p>`
+      },
+      {
+        title: "⑥ 結果的物理意義解讀",
+        body: `
+          <ul>
+            <li><strong>為什麼 Δg_fa 是負的（−33.25 mGal）？</strong> 即使補償了高度效應，實測重力仍小於理論值，表示測站底下存在<strong>質量虧損</strong>（密度較低的沉積盆地、岩漿庫或山根）。</li>
+            <li><strong>為什麼扣掉 BC 後更負（−87.89 mGal）？</strong> 扣掉地表岩石層的引力後，剩餘負異常更顯著，說明深部的低密度異常比表面看起來更強。</li>
+            <li><strong>基準面的重要性：</strong> 相同的觀測值放在高山與放在海面，會算出完全不同的異常，因此報告重力異常時必須標明測站高程與採用的校正種類！</li>
+          </ul>`
+      }
+    ];
+
+    function showStep(idx, btn) {
+      document.querySelectorAll(".step-pill").forEach(p => p.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      const s = stepsData[idx];
+      document.getElementById("stepPanel").innerHTML = `<h3 style="margin-top:0;">${s.title}</h3>${s.body}`;
+    }
+
+    // =========================================================
+    // 5. Cute Mini Quiz
+    // =========================================================
+    const quizQuestions = [
+      {
+        q: "Q1. 題目給了經度 12.1878° E，它在 1967 理論重力公式 g_t 中要如何代入？",
+        opts: ["要轉換成弧度一起乘進去", "不參與計算，只用來標記測站位置", "用來計算自由空間校正 FAC", "用來決定海水密度"],
+        ans: 1,
+        why: "答對啦！1967 參考重力公式假設地球是旋轉對稱的參考橢球，只與緯度 φ 有關，與經度 λ 無關。"
+      },
+      {
+        q: "Q2. 為什麼海上自由空間異常 (−183.52 mGal) 會比陸地 (−33.25 mGal) 少了約 150 mGal？",
+        opts: ["因為海上風浪太大", "因為海水密度比較高", "因為海上測站高度 h = 0，少了 +150.27 mGal 的 FAC", "因為海上的地球自轉比較慢"],
+        ans: 2,
+        why: "沒錯！題目設定兩者觀測值相同，但陸地測站高 487.9 m 有加上 FAC = +150.273 mGal，海面測站 h = 0 沒有這項加成。"
+      },
+      {
+        q: "Q3. 計算海上布蓋校正 BC_s 時，為什麼算出來的結果是「負值」（−33.519 mGal）？",
+        opts: ["因為海水 (1.03 g/cm³) 比標準地殼 (2.67 g/cm³) 輕", "因為計算機按錯正負號", "因為重力方向朝上", "因為水深是負的"],
+        ans: 0,
+        why: "正確！BC_s = 0.0419 × (ρ_w − ρ_c) × h_w，水比岩石輕造成負校正，減去負值就等於「補回」少掉的岩石質量引力。"
+      },
+      {
+        q: "Q4. 在 src/gravity_anomaly.py 中執行 --self-test 會檢查幾項 assert？",
+        opts: ["3 項", "6 項", "12 項", "100 項"],
+        ans: 2,
+        why: "太棒了！總共會檢查赤道/極點 g_t、測站 g_t、FAC、陸海四捨五入與精確版 BC、以及 4 個異常答案，共 12 項檢查！"
+      }
+    ];
+
+    let quizAnswered = new Array(quizQuestions.length).fill(false);
+    let quizScore = 0;
+
+    function renderQuiz() {
+      const box = document.getElementById("quizContainer");
+      box.innerHTML = quizQuestions.map((item, qi) => `
+        <div style="margin-bottom:18px; padding-bottom:14px; border-bottom:1.5px dashed #cfece3;">
+          <div style="font-weight:900; font-size:0.98rem;">${item.q}</div>
+          <div class="quiz-options">
+            ${item.opts.map((opt, oi) => `
+              <button class="quiz-opt" id="q-${qi}-${oi}" onclick="answerQuiz(${qi}, ${oi})">${opt}</button>
+            `).join("")}
+          </div>
+          <div id="q-fb-${qi}" style="margin-top:8px; font-size:0.88rem; font-weight:700;"></div>
+        </div>
+      `).join("");
+    }
+
+    function answerQuiz(qi, oi) {
+      if (quizAnswered[qi]) return;
+      quizAnswered[qi] = true;
+      const item = quizQuestions[qi];
+      item.opts.forEach((_, idx) => {
+        const btn = document.getElementById(`q-${qi}-${idx}`);
+        btn.disabled = true;
+        if (idx === item.ans) btn.classList.add("correct");
+        else if (idx === oi) btn.classList.add("wrong");
+      });
+      const fb = document.getElementById(`q-fb-${qi}`);
+      if (oi === item.ans) {
+        quizScore++;
+        fb.style.color = "#116853";
+        fb.textContent = "🎉 " + item.why;
+      } else {
+        fb.style.color = "#b02446";
+        fb.textContent = "💡 差一點點！正解解析：" + item.why;
+      }
+      document.getElementById("quizScoreBadge").textContent =
+        quizScore === quizQuestions.length ? `🏆 滿分通關！${quizScore} / ${quizQuestions.length}` : `目前得分：${quizScore} / ${quizQuestions.length}`;
+    }
+
+    // =========================================================
+    // 6. Python Code Walkthrough & Mock Terminal
+    // =========================================================
+    const codeSnippets = [
+      {
+        code: `# 講義標準常數集中管理（方便核對與切換）
+G_EQUATOR_MGAL = 978_031.85      # 赤道理論重力 (mGal)
+LAT_COEFF_2 = 0.005278895        # sin^2(phi) 係數
+LAT_COEFF_4 = 0.000023462        # sin^4(phi) 係數
+
+FAC_RATE = 0.308                 # 自由空間梯度 (mGal/m)
+BC_COEFF = 0.0419                # 布蓋平板係數
+RHO_LAND = 2.67                  # 花崗岩標準密度 (g/cm^3)
+RHO_WATER = 1.03                 # 海水密度 (g/cm^3)
+RHO_CRUST = 2.67                 # 地殼參考密度 (g/cm^3)
+
+BC_LAND_RATE = 0.112             # 講義四捨五入值: 0.0419 * 2.67
+BC_SEA_RATE = -0.0687            # 講義四捨五入值: 0.0419 * (1.03 - 2.67)
+
+@dataclass(frozen=True)
+class Station:
+    """不可變的測站輸入資料容器"""
+    name: str
+    latitude_deg: float
+    longitude_deg: float
+    elevation_m: float
+    observed_gravity_mgal: float
+    water_depth_m: float = 0.0`,
+        explain: `<strong>🧩 設計亮點 ①：不可變資料結構 &amp; 講義常數對齊</strong><br/>使用 <code>@dataclass(frozen=True)</code> 定義 <code>Station</code> 與 <code>GravityResult</code>，避免計算過程中不小心修改測站數值；所有物理常數與講義四捨五入係數（<code>0.308</code>、<code>0.112</code>、<code>-0.0687</code>）集中放在檔案最上方，一目了然！`
+      },
+      {
+        code: `def theoretical_gravity(latitude_deg: float) -> float:
+    """1967 參考重力公式（角度先轉成弧度再算 sin）"""
+    phi = math.radians(latitude_deg)
+    s2 = math.sin(phi) ** 2
+    return G_EQUATOR_MGAL * (1.0 + LAT_COEFF_2 * s2 + LAT_COEFF_4 * s2 ** 2)
+
+def free_air_correction(elevation_m: float) -> float:
+    """FAC = 0.308 * h"""
+    return FAC_RATE * elevation_m
+
+def bouguer_correction_land(h_m: float, rounded: bool = True) -> float:
+    """陸地布蓋校正：可切換講義四捨五入率或精確乘積"""
+    return BC_LAND_RATE * h_m if rounded else BC_COEFF * RHO_LAND * h_m
+
+def bouguer_correction_sea(h_water_m: float, rounded: bool = True) -> float:
+    """海上布蓋校正：海水比地殼輕，故 BC_s 為負值"""
+    if rounded:
+        return BC_SEA_RATE * h_water_m
+    return BC_COEFF * (RHO_WATER - RHO_CRUST) * h_water_m
+
+def free_air_anomaly(g_obs: float, g_t: float, h_m: float) -> float:
+    return g_obs - g_t + free_air_correction(h_m)
+
+def bouguer_anomaly_sea(g_obs: float, g_t: float, h_water_m: float, rounded: bool = True) -> float:
+    dfa = free_air_anomaly(g_obs, g_t, 0.0)   # 海面高度 h = 0 -> FAC = 0
+    return dfa - bouguer_correction_sea(h_water_m, rounded)`,
+        explain: `<strong>🧮 設計亮點 ②：純函式公式拆解（Pure Functions）</strong><br/>每條課堂公式都對應一個獨立的 Python 函式，沒有副作用也沒有全域變數污染。海上異常函式 <code>bouguer_anomaly_sea</code> 直接重用 <code>free_air_anomaly(..., h_m=0.0)</code>，清楚體現「海面測站高程為 0」的物理設定。`
+      },
+      {
+        code: `def solve(station: Station, rounded: bool = True) -> Dict[str, dict]:
+    """一次計算一個測站的 (a) 陸地 與 (b) 海上 兩套結果"""
+    gt = theoretical_gravity(station.latitude_deg)
+    g, h, hw = station.observed_gravity_mgal, station.elevation_m, station.water_depth_m
+
+    land = GravityResult(
+        latitude_deg=station.latitude_deg, elevation_m=h, water_depth_m=0.0,
+        theoretical_gravity_mgal=gt,
+        free_air_correction_mgal=free_air_correction(h),
+        bouguer_correction_mgal=bouguer_correction_land(h, rounded),
+        free_air_anomaly_mgal=free_air_anomaly(g, gt, h),
+        bouguer_anomaly_mgal=bouguer_anomaly_land(g, gt, h, rounded),
+    )
+    sea = GravityResult(
+        latitude_deg=station.latitude_deg, elevation_m=0.0, water_depth_m=hw,
+        theoretical_gravity_mgal=gt, free_air_correction_mgal=0.0,
+        bouguer_correction_mgal=bouguer_correction_sea(hw, rounded),
+        free_air_anomaly_mgal=free_air_anomaly(g, gt, 0.0),
+        bouguer_anomaly_mgal=bouguer_anomaly_sea(g, gt, hw, rounded),
+    )
+    return {"station": asdict(station), "land": asdict(land), "sea": asdict(sea)}
+
+# CLI 支援 --data、--out、--self-test 並產生 results.json 與 report.txt`,
+        explain: `<strong>🚀 設計亮點 ③：資料驅動與自動化輸出</strong><br/>使用 <code>argparse</code> 讀取 <code>data/station.json</code>，透過 <code>solve()</code> 統一輸出 JSON 與純 ASCII 報告 <code>outputs/report.txt</code>（避免 Windows 主控台中文亂碼），不改程式碼也能替換測站資料。`
+      },
+      {
+        code: `def self_test() -> None:
+    """用 12 項數值斷言驗證講義公式與標準答案"""
+    g, gt, h, hw = 980_717.39, theoretical_gravity(48.1195), 487.9, 487.9
+    checks = [
+        ("g_t at equator",  theoretical_gravity(0.0),  978_031.85,   1e-6),
+        ("g_t at pole",     theoretical_gravity(90.0), 983_217.72,   1e-2),
+        ("g_t at 48.1195",  gt,                        980_900.908214, 1e-5),
+        ("FAC(487.9)",      free_air_correction(h),    150.2732,     1e-9),
+        ("BC land rounded", bouguer_correction_land(h), 54.6448,     1e-9),
+        ("BC land exact",   bouguer_correction_land(h, False), 54.582837, 1e-5),
+        ("BC sea rounded",  bouguer_correction_sea(hw), -33.51873,   1e-9),
+        ("BC sea exact",    bouguer_correction_sea(hw, False), -33.526536, 1e-5),
+        ("d_g_fa land",     free_air_anomaly(g, gt, h), -33.245014,  1e-5),
+        ("d_g_B land",      bouguer_anomaly_land(g, gt, h), -87.889814, 1e-5),
+        ("d_g_fa sea",      free_air_anomaly(g, gt, 0.0), -183.518214, 1e-5),
+        ("d_g_B sea",       bouguer_anomaly_sea(g, gt, hw), -149.999484, 1e-5),
+    ]
+    for name, got, expected, tol in checks:
+        if abs(got - expected) > tol:
+            raise AssertionError(f"{name}: got {got:.6f}, expected {expected:.6f}")
+    print(f"Self-test passed: {len(checks)} checks OK.")`,
+        explain: `<strong>🛡️ 設計亮點 ④：12 項自我驗證機制（--self-test）</strong><br/>包含邊界值檢查（赤道 0° 與極點 90°）、四捨五入版與精確版布蓋校正，以及 (a)(b) 全部異常值。只要執行 <code>python src/gravity_anomaly.py --self-test</code> 通過，就能保證檔案與手算結果 100% 一致！`
+      }
+    ];
+
+    let activeCodeIdx = 0;
+    function showCodeTab(idx, btn) {
+      activeCodeIdx = idx;
+      document.querySelectorAll(".code-tabs .code-tab").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      document.getElementById("codeViewer").textContent = codeSnippets[idx].code;
+      document.getElementById("codeExplain").innerHTML = codeSnippets[idx].explain;
+    }
+
+    function copyCurrentCode() {
+      const btn = document.getElementById("copyCodeBtn");
+      navigator.clipboard?.writeText(codeSnippets[activeCodeIdx].code).then(() => {
+        btn.textContent = "✅ 已複製！";
+        setTimeout(() => { btn.textContent = "📋 複製程式碼"; }, 1500);
+      }).catch(() => {
+        btn.textContent = "⚠️ 請手動選取複製";
+        setTimeout(() => { btn.textContent = "📋 複製程式碼"; }, 1500);
+      });
+    }
+
+    const mockCmdOutputs = {
+      selftest: `$ python src/gravity_anomaly.py --self-test\nSelf-test passed: 12 checks OK.`,
+      run: `$ python src/gravity_anomaly.py
+Problem 8-2 - Gravity anomaly calculation
+==============================================================
+Station       : Problem 8-2 gravity station
+Latitude      : 48.1195 deg N
+Longitude     : 12.1878 deg E
+Elevation     : 487.9 m
+Observed g    : 980,717.39 mGal
+
+(a) LAND STATION
+--------------------------------------------------------------
+  i) Theoretical gravity g_t ..... 980,900.9082 mGal
+ ii) Free-air correction FAC .....    +150.2732 mGal
+iii) Bouguer correction BC .......      54.6448 mGal
+ iv) Free-air anomaly d_g_fa .....     -33.2450 mGal
+  v) Bouguer anomaly d_g_B .......     -87.8898 mGal
+
+(b) OCEAN STATION (water depth = 487.9 m)
+--------------------------------------------------------------
+  Station height h = 0 -> FAC = 0; theoretical gravity unchanged.
+  i) Free-air anomaly d_g_fa .....    -183.5182 mGal
+ ii) Bouguer correction BC_s .....     -33.5187 mGal
+iii) Bouguer anomaly d_g_Bs ......    -149.9995 mGal
+
+Wrote outputs/results.json and outputs/report.txt`,
+      station: `$ cat data/station.json
+{
+  "name": "Problem 8-2 gravity station",
+  "latitude_deg": 48.1195,
+  "longitude_deg": 12.1878,
+  "elevation_m": 487.9,
+  "observed_gravity_mgal": 980717.39,
+  "water_depth_m": 487.9
+}`,
+      results: `$ cat outputs/results.json
+{
+  "station": {
+    "name": "Problem 8-2 gravity station",
+    "latitude_deg": 48.1195,
+    "longitude_deg": 12.1878,
+    "elevation_m": 487.9,
+    "observed_gravity_mgal": 980717.39,
+    "water_depth_m": 487.9
+  },
+  "land": {
+    "theoretical_gravity_mgal": 980900.9082144853,
+    "free_air_correction_mgal": 150.2732,
+    "bouguer_correction_mgal": 54.6448,
+    "free_air_anomaly_mgal": -33.24501448525879,
+    "bouguer_anomaly_mgal": -87.8898144852588
+  },
+  "sea": {
+    "theoretical_gravity_mgal": 980900.9082144853,
+    "free_air_correction_mgal": 0.0,
+    "bouguer_correction_mgal": -33.51873,
+    "free_air_anomaly_mgal": -183.5182144852588,
+    "bouguer_anomaly_mgal": -149.9994844852588
+  }
+}`
+    };
+
+    function runMockCmd(key, btn) {
+      document.querySelectorAll(".term-btn").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      document.getElementById("terminalOut").textContent = mockCmdOutputs[key];
+    }
+
+    // =========================================================
+    // Initialize all widgets on load
+    // =========================================================
+    updateSimulator();
+    showStep(0, document.querySelector(".step-pill"));
+    renderQuiz();
+    showCodeTab(0, document.querySelector(".code-tabs .code-tab"));
+    runMockCmd("selftest", document.querySelector(".term-btn"));
+  </script>
+</body>
+</html>
